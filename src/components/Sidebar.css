@@ -1,0 +1,203 @@
+/**
+ * =============================================================================
+ * SIDEBAR COMPONENT STYLES
+ * =============================================================================
+ * 
+ * Left navigation sidebar.
+ * 
+ * Features:
+ * - Sticky positioning follows scroll
+ * - Scrollable when content exceeds viewport
+ * - Clear section separation
+ * - Hover and active states for navigation items
+ */
+
+.sidebar {
+  width: var(--sidebar-width);
+  flex-shrink: 0;
+  padding: var(--spacing-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  position: sticky;
+  top: calc(var(--header-height) + var(--spacing-lg));
+  height: calc(100vh - var(--header-height) - var(--spacing-2xl));
+  overflow-y: auto;
+}
+
+/* Section container */
+.sidebar-section {
+  background-color: var(--color-card-bg);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-md);
+  border: 1px solid var(--color-border-light);
+}
+
+/* Section titles */
+.section-title {
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-md);
+}
+
+/* Home link */
+.sidebar-home {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  color: var(--color-text-primary);
+  transition: background-color var(--transition-fast);
+}
+
+.sidebar-home:hover {
+  background-color: var(--color-bg-secondary);
+}
+
+.sidebar-home.active {
+  background-color: var(--color-bg);
+}
+
+.home-icon {
+  font-size: var(--font-size-lg);
+}
+
+/* Community list */
+.community-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.community-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-md);
+  text-align: left;
+  transition: background-color var(--transition-fast);
+}
+
+.community-item:hover {
+  background-color: var(--color-bg-secondary);
+}
+
+.community-item.active {
+  background-color: var(--color-bg);
+}
+
+.community-icon {
+  font-size: var(--font-size-lg);
+}
+
+.community-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.community-name {
+  font-weight: 500;
+  color: var(--color-text-primary);
+  font-size: var(--font-size-sm);
+}
+
+.community-members {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}
+
+/* Tag filter list */
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+}
+
+.tag-filter-btn {
+  padding: var(--spacing-xs) var(--spacing-md);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  background-color: var(--tag-bg);
+  color: var(--tag-color);
+  border: 1px solid transparent;
+  transition: all var(--transition-fast);
+}
+
+.tag-filter-btn:hover {
+  border-color: var(--tag-color);
+}
+
+.tag-filter-btn.active {
+  background-color: var(--tag-color);
+  color: white;
+}
+
+/* Active filters display */
+.active-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+}
+
+.active-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  background-color: var(--color-bg-secondary);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-sm);
+}
+
+.clear-filter {
+  width: 18px;
+  height: 18px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  transition: all var(--transition-fast);
+}
+
+.clear-filter:hover {
+  background-color: var(--color-danger);
+  color: white;
+}
+
+/* Rules section */
+.sidebar-rules {
+  background-color: var(--color-bg-secondary);
+}
+
+.rules-list {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  padding-left: var(--spacing-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.rules-list li {
+  line-height: var(--line-height-relaxed);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .sidebar {
+    display: none;
+  }
+}

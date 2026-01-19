@@ -1,0 +1,54 @@
+/**
+ * =============================================================================
+ * APP LAYOUT STYLES
+ * =============================================================================
+ * 
+ * Main application layout using CSS Grid.
+ * 
+ * Layout:
+ * - Header: Fixed at top, full width
+ * - Sidebar: Left column, fixed width (280px)
+ * - Main content: Center, flexible width
+ */
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-layout {
+  display: flex;
+  flex: 1;
+  padding-top: var(--header-height);
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Main content area */
+.main-content {
+  flex: 1;
+  padding: var(--spacing-lg);
+  max-width: var(--content-max-width);
+  min-width: 0; /* Prevent flex item from overflowing */
+}
+
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+  .app-layout {
+    padding-left: var(--spacing-md);
+    padding-right: var(--spacing-md);
+  }
+}
+
+@media (max-width: 768px) {
+  .app-layout {
+    flex-direction: column;
+  }
+  
+  .main-content {
+    padding: var(--spacing-md);
+    max-width: 100%;
+  }
+}

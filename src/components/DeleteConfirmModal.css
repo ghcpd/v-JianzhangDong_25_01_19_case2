@@ -1,0 +1,89 @@
+/**
+ * =============================================================================
+ * DELETE CONFIRMATION MODAL STYLES
+ * =============================================================================
+ * 
+ * Warning modal for confirming destructive actions.
+ * 
+ * Features:
+ * - Compact dialog focused on the decision
+ * - Warning color scheme (red accents)
+ * - Clear action buttons
+ */
+
+.delete-overlay {
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+.delete-modal {
+  background-color: var(--color-card-bg);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-xl);
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+  animation: slideUp 200ms ease;
+}
+
+/* Warning icon */
+.delete-icon {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto var(--spacing-lg);
+  color: var(--color-danger);
+}
+
+.delete-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Warning title */
+.delete-modal h3 {
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-sm);
+}
+
+/* Warning message */
+.delete-message {
+  font-size: var(--font-size-base);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-xl);
+  line-height: var(--line-height-normal);
+}
+
+/* Action buttons */
+.delete-actions {
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-md);
+}
+
+.delete-actions .btn-cancel {
+  padding: var(--spacing-sm) var(--spacing-xl);
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-secondary);
+  transition: all var(--transition-fast);
+}
+
+.delete-actions .btn-cancel:hover {
+  background-color: var(--color-border);
+}
+
+.btn-delete {
+  padding: var(--spacing-sm) var(--spacing-xl);
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  background-color: var(--color-danger);
+  color: white;
+  transition: all var(--transition-fast);
+}
+
+.btn-delete:hover {
+  background-color: #dc2626;
+}
