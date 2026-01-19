@@ -1,0 +1,299 @@
+/**
+ * =============================================================================
+ * POST DETAIL COMPONENT STYLES
+ * =============================================================================
+ * 
+ * Full post view with comments section.
+ * 
+ * Features:
+ * - Back navigation button
+ * - Full content display
+ * - Comment section below post
+ * - Comment form at top of comments
+ */
+
+.post-detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+/* Back button */
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  border-radius: var(--radius-md);
+  transition: all var(--transition-fast);
+  align-self: flex-start;
+}
+
+.back-btn:hover {
+  background-color: var(--color-card-bg);
+  color: var(--color-text-primary);
+}
+
+.back-icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* Detail card */
+.detail-card {
+  display: flex;
+  background-color: var(--color-card-bg);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-light);
+  overflow: hidden;
+}
+
+/* Vote section */
+.detail-vote-section {
+  padding: var(--spacing-lg);
+  background-color: var(--color-bg-secondary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Content section */
+.detail-content-section {
+  flex: 1;
+  padding: var(--spacing-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+/* Metadata */
+.detail-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}
+
+.detail-community {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.detail-community .community-icon {
+  font-size: var(--font-size-md);
+}
+
+.detail-author strong {
+  color: var(--color-text-primary);
+}
+
+.detail-edited {
+  font-style: italic;
+  color: var(--color-text-muted);
+}
+
+/* Title */
+.detail-title {
+  font-size: var(--font-size-xl);
+  font-weight: 600;
+  color: var(--color-text-primary);
+  line-height: var(--line-height-tight);
+}
+
+/* Tags */
+.detail-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs);
+}
+
+.detail-tag {
+  display: inline-block;
+  padding: 2px var(--spacing-sm);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  background-color: var(--tag-bg);
+  color: var(--tag-color);
+}
+
+/* Body content */
+.detail-body {
+  font-size: var(--font-size-base);
+  color: var(--color-text-primary);
+  line-height: var(--line-height-relaxed);
+}
+
+.detail-body p {
+  margin-bottom: var(--spacing-md);
+}
+
+.detail-body p:last-child {
+  margin-bottom: 0;
+}
+
+/* Actions */
+.detail-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding-top: var(--spacing-md);
+  border-top: 1px solid var(--color-border-light);
+}
+
+.comment-count {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-fast);
+}
+
+.action-btn:hover {
+  background-color: var(--color-bg-secondary);
+  color: var(--color-text-primary);
+}
+
+.action-btn .action-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.edit-btn:hover {
+  color: var(--color-accent);
+}
+
+.delete-btn:hover {
+  color: var(--color-danger);
+}
+
+/* Comments section */
+.comments-section {
+  background-color: var(--color-card-bg);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-light);
+  padding: var(--spacing-lg);
+}
+
+.comments-header {
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  margin-bottom: var(--spacing-lg);
+  padding-bottom: var(--spacing-md);
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+/* New comment form */
+.new-comment-form {
+  margin-bottom: var(--spacing-xl);
+}
+
+.comment-input-wrapper {
+  display: flex;
+  gap: var(--spacing-md);
+}
+
+.comment-input-wrapper .user-avatar {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+}
+
+.comment-input-wrapper textarea {
+  flex: 1;
+  padding: var(--spacing-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  font-size: var(--font-size-base);
+  resize: vertical;
+  min-height: 100px;
+}
+
+.comment-input-wrapper textarea:focus {
+  outline: none;
+  border-color: var(--color-accent);
+}
+
+.comment-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--spacing-md);
+}
+
+.btn-comment {
+  padding: var(--spacing-sm) var(--spacing-xl);
+  border-radius: var(--radius-full);
+  font-weight: 600;
+  background-color: var(--color-accent);
+  color: white;
+  transition: all var(--transition-fast);
+}
+
+.btn-comment:hover {
+  background-color: var(--color-accent-hover);
+}
+
+.btn-comment:disabled {
+  background-color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+/* Comments list */
+.comments-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+/* No comments state */
+.no-comments {
+  text-align: center;
+  padding: var(--spacing-xl);
+  color: var(--color-text-secondary);
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .detail-card {
+    flex-direction: column;
+  }
+  
+  .detail-vote-section {
+    flex-direction: row;
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+  
+  .detail-actions {
+    flex-wrap: wrap;
+  }
+  
+  .comment-input-wrapper {
+    flex-direction: column;
+  }
+  
+  .comment-input-wrapper .user-avatar {
+    width: 32px;
+    height: 32px;
+  }
+}

@@ -1,0 +1,318 @@
+You are a senior frontend engineer. Generate a complete, production-ready Community Discussion Forum (Reddit-like) application in a single execution with all files, configurations, and documentation.
+
+## Role & Objective
+
+Create a fully functional React.js TypeScript application that implements a Reddit-like community discussion forum where users can browse topic-based communities, create posts, participate in discussions, vote on content, and discover trending topics through an interactive interface.
+
+## Functional Requirements
+
+Implement the following 5 features completely:
+
+### (1) Create a Post
+- Users can create a new post with:
+  - Title (required text field)
+  - Content/body text (required textarea)
+  - Community/sub-forum selection (required dropdown)
+  - Optional tags (multi-select or text input)
+- Modal-based interface for post creation
+- Form validation with clear error messaging
+- Immediate reflection in post feed after creation
+
+### (2) Edit & Delete Posts
+- Users can edit their own posts only
+- Users can delete their own posts only
+- Edit functionality should pre-populate existing content
+- Delete requires confirmation modal for destructive action
+- Changes reflect immediately in UI
+- Visual indicators showing post ownership
+
+### (3) Post List & Sorting
+- Display posts in a clean feed layout
+- Implement sorting options:
+  - Hot (based on vote score and recency)
+  - New (chronological by creation date)
+  - Top (by total vote score)
+- Filter capabilities:
+  - By community/sub-forum
+  - By tags
+- Preserve sort/filter state during navigation
+- Visual feedback for active sort/filter options
+
+### (4) Voting System
+- Upvote and downvote buttons on each post
+- Real-time score updates after voting
+- Visual feedback:
+  - Highlight active vote state (upvoted/downvoted)
+  - Display current vote count
+  - Smooth transitions and animations
+- Users can change or remove their vote
+- Vote state persists across navigation
+
+### (5) Discussion & Comment View
+- Clicking a post opens detailed view showing:
+  - Full post content
+  - All comments in nested/threaded structure
+  - Reply functionality at each nesting level
+- Visual hierarchy for nested comments (up to 5 levels deep recommended)
+- Each comment shows:
+  - Author name
+  - Timestamp
+  - Content
+  - Reply button
+- Smooth navigation between list view and detail view
+
+## Technical Requirements
+
+### Technology Stack
+- **Framework:** React.js 18+
+- **Language:** TypeScript (strict mode)
+- **State Management:** React Context API or built-in hooks
+- **No external UI libraries:** Implement all UI components from scratch
+
+### Project Structure
+```
+project-root/
+├── public/
+│   └── index.html
+├── src/
+│   ├── components/
+│   │   ├── Header.tsx/.css
+│   │   ├── Sidebar.tsx/.css
+│   │   ├── PostList.tsx/.css
+│   │   ├── PostCard.tsx/.css
+│   │   ├── PostDetail.tsx/.css
+│   │   ├── CreatePostModal.tsx/.css
+│   │   ├── EditPostModal.tsx/.css
+│   │   ├── DeleteConfirmModal.tsx/.css
+│   │   ├── VoteButtons.tsx/.css
+│   │   └── CommentItem.tsx/.css
+│   ├── context/
+│   │   └── ForumContext.tsx
+│   ├── data/
+│   │   └── mockData.ts
+│   ├── types/
+│   │   └── index.ts
+│   ├── App.tsx/.css
+│   ├── index.tsx/.css
+│   └── react-app-env.d.ts
+├── package.json
+├── tsconfig.json
+├── start.bat
+└── README.md
+```
+
+### UI Design Requirements
+
+**Color Scheme:**
+- Background: Light gray (#f6f7f8 or similar)
+- Card backgrounds: White (#ffffff)
+- Primary accent: Blue for links and interactive elements (#0079d3 or similar)
+- Upvote color: Orange (#ff4500 or similar)
+- Downvote color: Blue (#7193ff or similar)
+- Text: Dark gray for body (#1c1c1c), medium gray for metadata (#7c7c7c)
+- Borders: Light gray (#ccc or #edeff1)
+
+**Typography:**
+- Base font: System font stack (e.g., -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif)
+- Post titles: Bold, 16-18px
+- Body text: 14px, line-height 1.5
+- Metadata/timestamps: 12px, lighter weight
+
+**Layout:**
+- Three-column layout:
+  - Left sidebar: Community navigation (fixed width ~250px)
+  - Main content: Post feed (flexible width, max-width ~740px)
+  - Right sidebar (optional): Trending/info (fixed width ~300px)
+- Responsive: Stack vertically on mobile (<768px)
+- Spacing: Consistent 12px/16px/24px spacing scale
+- Cards: 8px border-radius, subtle box-shadow on hover
+
+**Interaction Patterns:**
+- Hover states on all clickable elements
+- Smooth transitions (200-300ms)
+- Loading states for async operations
+- Clear focus indicators for keyboard navigation
+- Modal overlays with backdrop blur/dim
+
+### Code Quality Standards
+
+- **Comments:** Include comprehensive comments explaining:
+  - UI design decisions (spacing rationale, color choices)
+  - Component responsibilities
+  - Complex logic or algorithms
+  - Accessibility considerations
+- **Naming:** Use clear, descriptive names for variables, functions, components
+- **TypeScript:** Define all types/interfaces explicitly, avoid `any`
+- **Component structure:** Small, focused components with single responsibility
+- **CSS organization:** Component-scoped styles, consistent naming convention
+
+### Mock Data
+
+Generate realistic mock data including:
+- At least 5 communities with names, descriptions, member counts
+- At least 15-20 posts across different communities
+- Various post ages (recent to older)
+- Different vote scores (from negative to highly positive)
+- At least 5-10 comments per post with nested replies (2-3 levels deep)
+- Realistic usernames, timestamps, and content
+
+## Startup Configuration
+
+### Port Configuration
+- **CRITICAL:** The application MUST run on port 3001
+- Configure React's development server to use port 3001
+- Update start.bat to set PORT=3001 environment variable before starting
+
+### start.bat Requirements
+Create a Windows batch file that:
+1. Checks for Node.js installation
+2. Installs npm dependencies if node_modules doesn't exist
+3. Sets PORT=3001 environment variable
+4. Starts the React development server on port 3001
+5. Automatically opens default browser to http://localhost:3001
+6. Provides clear console output for each step
+7. Handles errors gracefully with informative messages
+
+Example structure:
+```batch
+@echo off
+echo Starting Community Forum on port 3001...
+where node >nul 2>nul
+if %errorlevel% neq 0 (
+    echo ERROR: Node.js is not installed
+    pause
+    exit /b 1
+)
+if not exist "node_modules\" (
+    echo Installing dependencies...
+    call npm install
+)
+echo Starting development server on port 3001...
+set PORT=3001
+start http://localhost:3001
+npm start
+```
+
+## Documentation (README.md)
+
+Generate a comprehensive README.md containing:
+
+### 1. Project Overview
+- Brief description of the Community Discussion Forum
+- Real-world use case explanation
+- Key features summary
+
+### 2. Features Documentation
+For each of the 5 features:
+- Feature name and description
+- Implementation details (which components, how state is managed)
+- User interaction flow
+- Technical highlights
+
+### 3. Installation & Setup
+- Prerequisites (Node.js version requirement)
+- Step-by-step installation instructions
+- How to run using start.bat
+- Expected output and behavior
+
+### 4. Project Structure
+- Directory tree with explanations
+- Key files and their purposes
+- Component hierarchy diagram (text-based)
+
+### 5. Technology Stack
+- List all technologies used
+- Brief justification for key architectural decisions
+
+### 6. UI Design Rationale
+- Color scheme explanation
+- Typography choices
+- Layout decisions
+- Responsive design approach
+
+### 7. Development Notes
+- Mock data explanation
+- State management approach
+- Future enhancement possibilities
+
+## package.json Configuration
+
+Include all necessary dependencies:
+- react (^18.0.0)
+- react-dom (^18.0.0)
+- react-scripts (^5.0.0)
+- typescript (^4.9.0 or ^5.0.0)
+- @types/react (^18.0.0)
+- @types/react-dom (^18.0.0)
+- @types/node
+
+Scripts must include:
+- "start": "react-scripts start" (will use PORT environment variable)
+- "build": "react-scripts build"
+- "test": "react-scripts test"
+- "eject": "react-scripts eject"
+
+## TypeScript Configuration
+
+tsconfig.json must include:
+- target: "es5" or "es6"
+- lib: ["dom", "dom.iterable", "esnext"]
+- allowJs: true
+- skipLibCheck: true
+- esModuleInterop: true
+- allowSyntheticDefaultImports: true
+- strict: true
+- forceConsistentCasingInFileNames: true
+- module: "esnext"
+- moduleResolution: "node"
+- resolveJsonModule: true
+- isolatedModules: true
+- noEmit: true
+- jsx: "react-jsx"
+
+## Execution Requirements
+
+### Single-Turn Completion
+- Generate ALL files in one execution
+- Do not prompt for continuation or additional input
+- Complete all 5 features fully
+- Ensure all dependencies are properly configured
+- Verify all imports and references are correct
+
+### Quality Gates
+Before completing, verify:
+- ✓ All TypeScript files compile without errors
+- ✓ All imports resolve correctly
+- ✓ All components are properly typed
+- ✓ CSS files are linked to corresponding components
+- ✓ Mock data is realistic and sufficient
+- ✓ start.bat is functional and uses port 3001
+- ✓ README.md is complete and accurate
+- ✓ Project structure matches specification
+- ✓ All 5 features are fully implemented
+- ✓ UI design requirements are met
+
+### File Creation Order
+1. Configuration files (package.json, tsconfig.json, public/index.html)
+2. TypeScript types (src/types/index.ts)
+3. Mock data (src/data/mockData.ts)
+4. Context/state management (src/context/ForumContext.tsx)
+5. Reusable components (VoteButtons, modals)
+6. Main components (Header, Sidebar, PostCard, PostList, PostDetail, CommentItem)
+7. App and index files (src/App.tsx, src/index.tsx)
+8. All CSS files
+9. Configuration files (src/react-app-env.d.ts)
+10. start.bat
+11. README.md
+
+## Critical Final Instructions
+
+1. **Port 3001 is mandatory** - Verify start.bat sets PORT=3001
+2. **Complete all 5 features** - Do not leave placeholders or TODOs
+3. **Generate realistic content** - Mock data should feel authentic
+4. **Ensure single-click startup** - start.bat should work immediately after dependencies are installed
+5. **Comprehensive comments** - Explain design decisions throughout code
+6. **Production-ready quality** - Code should be clean, type-safe, and maintainable
+7. **No external dependencies** for UI components - Build everything from scratch using only React and CSS
+
+Execute this entire specification now, creating all files with complete implementations. Do not ask for confirmation or clarification - proceed with generating the full application based on these requirements.

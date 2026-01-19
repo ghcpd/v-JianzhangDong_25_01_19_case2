@@ -1,0 +1,208 @@
+/**
+ * =============================================================================
+ * POST CARD COMPONENT STYLES
+ * =============================================================================
+ * 
+ * Card-based layout for posts in the feed.
+ * 
+ * Layout:
+ * - Two-column: vote buttons on left, content on right
+ * - Hover effect indicates interactivity
+ * - Content preview truncated with ellipsis
+ * 
+ * Visual Design:
+ * - White background for content focus
+ * - Subtle shadow for depth
+ * - Smooth hover transition
+ * - Clear visual hierarchy
+ */
+
+.post-card {
+  display: flex;
+  background-color: var(--color-card-bg);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-light);
+  overflow: hidden;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.post-card:hover {
+  border-color: var(--color-text-muted);
+  box-shadow: var(--shadow-md);
+}
+
+.post-card:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Vote section */
+.post-vote-section {
+  padding: var(--spacing-md);
+  background-color: var(--color-bg-secondary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+/* Content section */
+.post-content-section {
+  flex: 1;
+  padding: var(--spacing-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  min-width: 0; /* Prevent text overflow */
+}
+
+/* Post metadata */
+.post-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}
+
+.post-community {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.post-community .community-icon {
+  font-size: var(--font-size-sm);
+}
+
+.post-community .community-name {
+  font-size: var(--font-size-xs);
+}
+
+.meta-separator {
+  color: var(--color-text-muted);
+}
+
+.post-author strong {
+  color: var(--color-text-primary);
+  font-weight: 500;
+}
+
+.post-edited {
+  font-style: italic;
+  color: var(--color-text-muted);
+}
+
+/* Post title */
+.post-title {
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  color: var(--color-text-primary);
+  line-height: var(--line-height-tight);
+  /* Allow wrapping but no truncation for titles */
+  word-wrap: break-word;
+}
+
+/* Post preview */
+.post-preview {
+  font-size: var(--font-size-base);
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-normal);
+  /* Truncate to 3 lines */
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Post tags */
+.post-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs);
+}
+
+.post-tag {
+  display: inline-block;
+  padding: 2px var(--spacing-sm);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  background-color: var(--tag-bg);
+  color: var(--tag-color);
+}
+
+/* Post footer */
+.post-footer {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-xs);
+}
+
+.footer-action {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  transition: all var(--transition-fast);
+}
+
+.footer-action:hover {
+  background-color: var(--color-bg-secondary);
+  color: var(--color-text-primary);
+}
+
+.action-icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* Author-only actions */
+.post-actions {
+  display: flex;
+  gap: var(--spacing-xs);
+  margin-left: auto;
+}
+
+.edit-action:hover {
+  color: var(--color-accent);
+}
+
+.delete-action:hover {
+  color: var(--color-danger);
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .post-card {
+    flex-direction: column;
+  }
+  
+  .post-vote-section {
+    flex-direction: row;
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+  
+  .post-footer {
+    flex-wrap: wrap;
+  }
+  
+  .footer-action span {
+    display: none;
+  }
+  
+  .post-actions {
+    margin-left: 0;
+    width: 100%;
+    justify-content: flex-end;
+  }
+}

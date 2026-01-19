@@ -1,0 +1,94 @@
+/**
+ * =============================================================================
+ * VOTE BUTTONS COMPONENT STYLES
+ * =============================================================================
+ * 
+ * Upvote/downvote button styles.
+ * 
+ * Features:
+ * - Vertical layout for posts
+ * - Horizontal layout for comments
+ * - Color-coded active states
+ * - Smooth hover transitions
+ */
+
+.vote-buttons {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+/* Vertical layout (for posts) */
+.vote-buttons.vertical {
+  flex-direction: column;
+}
+
+/* Horizontal layout (for comments) */
+.vote-buttons.horizontal {
+  flex-direction: row;
+}
+
+/* Vote button */
+.vote-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-muted);
+  transition: all var(--transition-fast);
+}
+
+.vote-btn:hover {
+  background-color: var(--color-bg-secondary);
+}
+
+/* Upvote states */
+.vote-btn.upvote:hover {
+  color: var(--color-upvote);
+}
+
+.vote-btn.upvote.active {
+  color: var(--color-upvote);
+}
+
+.vote-btn.upvote.active:hover {
+  background-color: rgba(255, 69, 0, 0.1);
+}
+
+/* Downvote states */
+.vote-btn.downvote:hover {
+  color: var(--color-downvote);
+}
+
+.vote-btn.downvote.active {
+  color: var(--color-downvote);
+}
+
+.vote-btn.downvote.active:hover {
+  background-color: rgba(113, 147, 255, 0.1);
+}
+
+/* Vote icon */
+.vote-icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* Vote score */
+.vote-score {
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  color: var(--color-text-primary);
+  min-width: 24px;
+  text-align: center;
+}
+
+.vote-score.upvoted {
+  color: var(--color-upvote);
+}
+
+.vote-score.downvoted {
+  color: var(--color-downvote);
+}

@@ -1,0 +1,238 @@
+/**
+ * =============================================================================
+ * COMMENT ITEM COMPONENT STYLES
+ * =============================================================================
+ * 
+ * Nested comment styles with visual hierarchy.
+ * 
+ * Features:
+ * - Left border indicates nesting depth
+ * - Indentation per depth level
+ * - Collapse line for collapsing threads
+ * - Reply form inline
+ * - Distinct author styling
+ */
+
+.comment-item {
+  display: flex;
+  position: relative;
+}
+
+/* Collapse line (left border for nested comments) */
+.collapse-line {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background-color: var(--color-border-light);
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.collapse-line:hover {
+  background-color: var(--color-accent);
+}
+
+/* Comment content wrapper */
+.comment-content {
+  flex: 1;
+  padding-left: calc(var(--depth, 0) * 16px + var(--spacing-md));
+}
+
+/* Depth-based styling */
+.comment-item.depth-0 .comment-content {
+  padding-left: 0;
+}
+
+.comment-item.depth-1 .comment-content {
+  padding-left: 24px;
+}
+
+.comment-item.depth-2 .comment-content {
+  padding-left: 48px;
+}
+
+.comment-item.depth-3 .comment-content {
+  padding-left: 72px;
+}
+
+.comment-item.depth-4 .comment-content {
+  padding-left: 96px;
+}
+
+.comment-item.depth-5 .comment-content {
+  padding-left: 120px;
+}
+
+/* Comment header */
+.comment-header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  font-size: var(--font-size-xs);
+  margin-bottom: var(--spacing-xs);
+}
+
+.comment-author {
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.comment-author.is-op {
+  color: var(--color-accent);
+}
+
+.op-badge {
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  padding: 1px var(--spacing-xs);
+  background-color: var(--color-accent);
+  color: white;
+  border-radius: var(--radius-sm);
+  margin-left: var(--spacing-xs);
+}
+
+.comment-separator {
+  color: var(--color-text-muted);
+}
+
+.comment-time {
+  color: var(--color-text-secondary);
+}
+
+.comment-edited {
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+/* Comment text */
+.comment-text {
+  font-size: var(--font-size-base);
+  color: var(--color-text-primary);
+  line-height: var(--line-height-normal);
+  margin-bottom: var(--spacing-sm);
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+/* Comment actions */
+.comment-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-md);
+}
+
+.comment-actions .vote-buttons {
+  gap: var(--spacing-xs);
+}
+
+.comment-actions .vote-score {
+  font-size: var(--font-size-xs);
+  min-width: auto;
+}
+
+.reply-btn,
+.collapse-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-fast);
+}
+
+.reply-btn:hover,
+.collapse-btn:hover {
+  background-color: var(--color-bg-secondary);
+  color: var(--color-text-primary);
+}
+
+.reply-icon {
+  width: 12px;
+  height: 12px;
+}
+
+/* Collapsed state */
+.collapsed-placeholder {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  padding: var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  transition: background-color var(--transition-fast);
+}
+
+.collapsed-placeholder:hover {
+  background-color: var(--color-bg-secondary);
+}
+
+.collapsed-placeholder span {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+/* Reply form */
+.reply-form {
+  margin-bottom: var(--spacing-md);
+}
+
+.reply-form textarea {
+  width: 100%;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  font-size: var(--font-size-sm);
+  resize: vertical;
+  min-height: 80px;
+  margin-bottom: var(--spacing-sm);
+}
+
+.reply-form textarea:focus {
+  outline: none;
+  border-color: var(--color-accent);
+}
+
+.reply-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-sm);
+}
+
+.reply-actions .btn-cancel {
+  padding: var(--spacing-xs) var(--spacing-md);
+  font-size: var(--font-size-sm);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-secondary);
+}
+
+.reply-actions .btn-cancel:hover {
+  background-color: var(--color-bg-secondary);
+}
+
+.reply-actions .btn-submit {
+  padding: var(--spacing-xs) var(--spacing-md);
+  font-size: var(--font-size-sm);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-accent);
+  color: white;
+}
+
+.reply-actions .btn-submit:disabled {
+  background-color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+/* Nested replies container */
+.comment-replies {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  border-left: 2px solid var(--color-border-light);
+  margin-left: var(--spacing-sm);
+  padding-left: var(--spacing-md);
+}
