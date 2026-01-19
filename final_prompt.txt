@@ -1,0 +1,40 @@
+You are a senior frontend engineer. Please generate a complete UI Case sample according to the following requirements:
+
+1. Real-world Use Case: Community Discussion Forum (Reddit-like)
+A user can browse topic-based communities, create posts, participate in discussions, vote on content, and discover trending topics through an interactive forum interface.
+
+2. Functional Requirements: Implement the following 5 features:
+   (1) Create a Post
+       Users can create a new post with title, content (text), selected community (sub-forum), and optional tags.
+   (2) Edit & Delete Posts
+       Users can edit or delete their own posts, with confirmation prompts for destructive actions.
+   (3) Post List & Sorting
+       Display posts in a feed layout with sorting options such as Hot, New, Top, and filtering by community or tags.
+   (4) Voting System
+       Users can upvote or downvote posts, with real-time score updates reflected in the UI.
+   (5) Discussion & Comment View
+       Users can open a post to view its full content and nested comments, with clear visual hierarchy and reply interactions.
+
+3. Technical Requirements:
+   - Programming language: React.js (with TypeScript)
+   - Page style: Modern, content-focused forum interface inspired by community platforms
+   - Layout should be clean and visually appealing, with an overall color tone of light gray background and subtle accent colors for votes, links, and highlights.
+   - UI should be responsive, well-aligned, and optimized for readability and content scanning.
+   - Include comments or documentation explaining UI design decisions such as spacing, typography scale, color usage, feed layout, and interaction patterns.
+
+4. Startup Script:
+   - Generate a `start.bat` file that can start the project on Windows with a single click or command and automatically open the default browser to view the page.
+   - Ensure the startup process is simple, with no hidden dependencies or complex configuration.
+
+5. Documentation:
+   - Generate a `README.md` file containing:
+     - Project overview and real-world use case.
+     - List of features and explanation of how each feature is implemented.
+     - Instructions on how to run `start.bat` to view the UI.
+     - Any dependency installation or environment requirements (if applicable).
+   - Documentation should be clear and easy to follow so anyone can replicate the setup.
+
+6. Additional Requirements:
+   - Code should be clean, with intuitive naming and complete comments.
+   - UI output and test logs should be self-explanatory.
+   - Use a clear project structure.
