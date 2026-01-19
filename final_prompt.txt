@@ -1,0 +1,232 @@
+**Role & Objective**
+
+You are a senior frontend engineer. Generate a complete, fully functional Community Discussion Forum (Reddit-like) React + TypeScript application that compiles without errors and runs successfully in a browser on the first attempt.
+
+**Real-World Use Case**
+
+Community Discussion Forum: A user can browse topic-based communities, create posts, participate in discussions, vote on content, and discover trending topics through an interactive forum interface.
+
+**Step-by-Step Instructions**
+
+1. **Project Setup & Configuration**
+   - Create a React + TypeScript project structure with proper package.json including all necessary dependencies (react, react-dom, typescript, @types/react, @types/react-dom, react-scripts)
+   - Configure tsconfig.json with correct compiler options: "jsx": "react-jsx", "target": "ES2020", "lib": ["ES2020", "DOM", "DOM.Iterable"], "esModuleInterop": true, "skipLibCheck": true, "strict": false (to avoid type checking issues), "moduleResolution": "node"
+   - Create public/index.html with proper meta tags and root div
+   - Create src/react-app-env.d.ts to reference react-scripts types
+
+2. **TypeScript Type Definitions**
+   - Create src/types/index.ts with complete type definitions for:
+     - Post interface: id, title, content, author, community, tags[], score, createdAt, comments[]
+     - Comment interface: id, postId, author, content, score, createdAt, replies[]
+     - SortOption type: 'hot' | 'new' | 'top'
+     - Community type with appropriate fields
+
+3. **Core React Components (All in src/components/)**
+   
+   a. **Header.tsx**
+      - Display forum logo/title
+      - Navigation elements
+      - Clean, minimal header design
+   
+   b. **CreatePost.tsx**
+      - Modal/form for creating new posts
+      - Fields: title (required), content (required, textarea), community selection (dropdown), tags (comma-separated input)
+      - Form validation
+      - Submit and cancel actions
+      - Trigger button: "+ Create Post"
+   
+   c. **PostItem.tsx**
+      - Compact card view of a single post
+      - Voting buttons (upvote/downvote) with score display
+      - Post title, author, community, timestamp
+      - Tags display as badges
+      - Edit/Delete buttons (only for post author, show confirmation on delete)
+      - Click handler to open full post detail
+   
+   d. **PostList.tsx**
+      - Display array of posts using PostItem components
+      - Sorting controls: Hot, New, Top (buttons/tabs)
+      - Filter controls: by community (dropdown), by tag (input or dropdown)
+      - Implement sorting logic: Hot (by score and recency), New (by createdAt desc), Top (by score desc)
+      - Empty state message when no posts match filters
+   
+   e. **Comment.tsx**
+      - Display single comment with nested replies (recursive component)
+      - Voting system for comments
+      - Reply button that opens a text input for replying
+      - Visual indentation for nested comment hierarchy
+      - Author, timestamp, score display
+   
+   f. **PostDetail.tsx**
+      - Full post view with title, author, community, content, tags, score
+      - Edit/Delete buttons for post owner
+      - Voting controls
+      - Comment section displaying all top-level comments using Comment component
+      - "Add Comment" form at bottom
+      - Back button to return to post list
+
+4. **Main Application (src/App.tsx)**
+   - State management for:
+     - posts array (initialize with sample data: 5-10 diverse posts across different communities)
+     - selectedPost (for detail view)
+     - currentUser (mock user: { id: 'user1', username: 'CurrentUser' })
+   - View routing logic (list view vs detail view, use state-based conditional rendering)
+   - Implement CRUD operations:
+     - createPost: add to posts array with unique ID, current timestamp
+     - editPost: update existing post in array
+     - deletePost: remove from array after confirmation
+     - vote: update post/comment score (+1 for upvote, -1 for downvote)
+     - addComment: append to post's comments array
+   - Pass down handlers and data as props to child components
+
+5. **Styling (src/App.css and src/index.css)**
+   
+   **Design System:**
+   - Color palette:
+     - Background: #f5f5f5 (light gray)
+     - Card background: #ffffff
+     - Primary accent: #ff4500 (orange, for upvotes)
+     - Secondary accent: #5a75cc (blue, for downvotes)
+     - Text primary: #1c1c1c
+     - Text secondary: #7c7c7c
+     - Borders: #e0e0e0
+     - Hover states: subtle darken/lighten
+   
+   - Typography:
+     - Base font: system font stack (e.g., -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto)
+     - Post title: 18px, bold, line-height 1.4
+     - Body text: 14px, line-height 1.5
+     - Meta info (author, time): 12px, color secondary
+   
+   - Layout:
+     - Max-width container: 1200px, centered
+     - Card-based design with box-shadow for depth
+     - Consistent padding: 16px for cards, 8px for small elements
+     - Border-radius: 8px for cards, 4px for buttons
+     - Voting controls: vertical layout with arrows and score in between
+   
+   - Responsive:
+     - Mobile-first approach
+     - Stack elements vertically on small screens
+     - Adjust font sizes and padding for mobile
+   
+   - Interaction patterns:
+     - Hover effects on clickable elements
+     - Active/selected states for sort and filter buttons
+     - Smooth transitions (200-300ms) for interactive elements
+     - Clear focus indicators for accessibility
+   
+   **CSS Structure:**
+   - Global styles in index.css (reset, base typography, html/body styles)
+   - Component styles in App.css (organized by component with clear comments)
+   - Use semantic class names (e.g., .post-card, .vote-buttons, .comment-tree)
+   - Include detailed comments explaining design decisions (spacing rationale, color choices, layout strategy)
+
+6. **Entry Point (src/index.tsx)**
+   - Import React and ReactDOM
+   - Import index.css and App component
+   - Render App into root element using ReactDOM.createRoot
+
+7. **Windows Startup Script (start.bat)**
+   - Check if node_modules exists
+   - If not, run `npm install` and wait for completion
+   - Set environment variable to prevent auto-opening browser: `set BROWSER=none`
+   - Start development server: `npm start`
+   - Wait 5 seconds for server initialization
+   - Open default browser to http://localhost:3000 using `start http://localhost:3000`
+   - Keep terminal open to show server logs
+   - Include clear echo messages for each step
+
+8. **Documentation (README.md)**
+   - Project title and overview
+   - Real-world use case description
+   - Feature list with implementation details:
+     - Feature 1: Create a Post - how it's implemented (modal, form, state management)
+     - Feature 2: Edit & Delete Posts - ownership checks, confirmation dialogs
+     - Feature 3: Post List & Sorting - sorting algorithms, filter logic
+     - Feature 4: Voting System - state updates, visual feedback
+     - Feature 5: Discussion & Comments - nested structure, reply mechanism
+   - Technology stack: React 18, TypeScript, CSS3
+   - Project structure overview (folder/file descriptions)
+   - How to run:
+     - Windows: Double-click start.bat or run `.\start.bat` in PowerShell
+     - Manual: `npm install` then `npm start`
+   - Requirements: Node.js 16+ and npm
+   - Troubleshooting section:
+     - Port 3000 already in use: kill process or change port
+     - Compilation errors: delete node_modules and reinstall
+   - Sample data: Explain that the app includes pre-populated posts for demonstration
+
+**Output Specification**
+
+Deliver a complete, working project with this exact structure:
+
+```
+project-root/
+├── package.json (with all dependencies and scripts)
+├── tsconfig.json (with correct JSX configuration)
+├── start.bat (working Windows startup script)
+├── README.md (comprehensive documentation)
+├── public/
+│   └── index.html
+├── src/
+│   ├── index.tsx (entry point)
+│   ├── index.css (global styles)
+│   ├── App.tsx (main application component)
+│   ├── App.css (all component styles with detailed comments)
+│   ├── react-app-env.d.ts (type definitions reference)
+│   ├── types/
+│   │   └── index.ts (TypeScript interfaces)
+│   └── components/
+│       ├── Header.tsx
+│       ├── CreatePost.tsx
+│       ├── PostItem.tsx
+│       ├── PostList.tsx
+│       ├── Comment.tsx
+│       └── PostDetail.tsx
+```
+
+**Critical Requirements**
+
+1. **Zero Compilation Errors**: The application MUST compile successfully on first run without TypeScript errors, JSX errors, or missing dependencies
+2. **Working Browser Display**: When accessing http://localhost:3000, the application MUST render correctly with sample posts visible
+3. **All Features Functional**: All 5 features must work immediately without additional configuration or debugging
+4. **Proper TypeScript Configuration**: Use "jsx": "react-jsx" and include all necessary type definitions
+5. **Complete Sample Data**: Initialize with 5-10 sample posts across different communities (e.g., "Technology", "Gaming", "Science", "Sports") with realistic titles, content, authors, timestamps, and some with nested comments
+6. **Working start.bat**: The batch file must successfully install dependencies (if needed), start the server, and open the browser without user intervention
+
+**Constraints & Preferences**
+
+- Use functional components with React hooks (useState, useEffect) throughout
+- No external UI libraries (e.g., Material-UI, Bootstrap) - custom CSS only
+- Implement in-memory state management (no Redux or Context API needed)
+- Keep code clean with intuitive naming: descriptive variables, clear function names
+- Add comprehensive inline comments explaining:
+  - Complex logic (sorting, filtering, nested comments)
+  - UI design decisions (why specific spacing, colors, layouts were chosen)
+  - State management patterns
+  - Event handlers and their purposes
+- Use ISO 8601 date strings for timestamps
+- Mock current user as hardcoded object (no authentication needed)
+- Ensure all interactive elements have visible hover states
+- Maintain consistent spacing and alignment across all components
+- Use semantic HTML elements (article, section, button, form, etc.)
+
+**Quality Assurance Steps**
+
+Before delivery, verify:
+
+1. Run `npm install` in a clean directory - completes without errors
+2. Run `npm start` - compiles successfully and displays "Compiled successfully!" message
+3. Open http://localhost:3000 - page loads and displays forum interface with sample posts
+4. Test Create Post feature - modal opens, form validates, new post appears in list
+5. Test Voting - clicking upvote/downvote updates scores immediately
+6. Test Sorting - switching between Hot/New/Top reorders posts correctly
+7. Test Filtering - selecting community or tag filters posts appropriately
+8. Test Post Detail - clicking a post shows full content with comments
+9. Test Comments - can add comments and replies, nested structure displays correctly
+10. Test Edit/Delete - owner posts show edit/delete buttons, delete requires confirmation
+11. Verify responsive design - layout adjusts gracefully on narrow viewport
+12. Check browser console - no JavaScript errors or warnings
+
+The application must pass all verification steps before considering the task complete. Do not deliver partial implementations or code that requires debugging.
